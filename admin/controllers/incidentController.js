@@ -13,7 +13,7 @@ const reportIncident = async (req, res) => {
     const incident = await Incident.create({
       title,
       description,
-      //   image: req.file ? req.file.path : "",
+      image: req.file ? req.file.path : "",
       reportedBy: req.user.id,
     });
 
@@ -53,7 +53,7 @@ const updateIncident = async (req, res) => {
     }
     incident.title = req.body.title;
     incident.description = req.body.description;
-
+    incident.image = req.file.path;
     await incident.save();
     res.status(200).json({
       msg: "Incident Updated Successfully",

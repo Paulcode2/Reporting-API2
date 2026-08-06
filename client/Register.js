@@ -17,13 +17,19 @@ registerBtn.addEventListener("click", async (e) => {
   try {
     const response = await fetch(`${BASE_URL}/auth/signup`, {
       method: "POST",
-      headers:{
-        
-      }
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userDetails),
     });
     // post
     const data = await response.json();
+    if (!response.ok) {
+      alert(data.msg);
+      return;
+    }
+    alert("Registration Successful");
   } catch (error) {
-    console.log(error);
+    alert(error.message);
   }
 });
